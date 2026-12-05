@@ -61,7 +61,34 @@
   };
 
   const db = firebase.firestore();
-  const rtd = firebase.database();
+
+  // RTDB قناة احتياطية قديمة (Firestore هو المصدر). إن لم يُضبط databaseURL
+  // أو تعذّرت تهيئته، نستخدم كائناً بلا تأثير بدل إسقاط كل السكربت.
+  function _noopRef() {
+    const ref = {
+      key: null,
+      ref: function () { return ref; },
+      child: function () { return ref; },
+      push: function () { return ref; },
+      set: function () { return Promise.resolve(); },
+      update: function () { return Promise.resolve(); },
+      remove: function () { return Promise.resolve(); },
+      on: function () {},
+      off: function () {},
+      once: function () { return Promise.resolve({ val: function () { return null; } }); }
+    };
+    return ref;
+  }
+  let rtd;
+  try {
+    rtd = firebaseConfig.databaseURL ? firebase.database() : _noopRef();
+    if (!firebaseConfig.databaseURL) {
+      console.warn('databaseURL غير مضبوط — قناة RTDB معطّلة (Firestore يعمل طبيعياً).');
+    }
+  } catch (err) {
+    console.warn('تعذّرت تهيئة RTDB — تعطيل القناة الاحتياطية:', err && err.message);
+    rtd = _noopRef();
+  }
 
   // إتاحة المراجع عالمياً للصفحات الأخرى
   window.db = db;

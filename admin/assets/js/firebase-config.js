@@ -25,5 +25,10 @@ if (!firebase.apps.length) {
 // Firebase Auth (بريد/كلمة مرور المُدخَلة في شاشة الدخول) — انظر admin/assets/js/app.js.
 
 const db = firebase.firestore();
-const rtd = firebase.database();
 window.db = db;
+// RTDB غير مستخدمة في اللوحة (Firestore فقط) — لا نهيّئها حتى لا تسقط اللوحة
+// عند غياب databaseURL في الإعدادات.
+
+// عرض اسم المشروع الحالي في تذييل شاشة الدخول (لا نص ثابت)
+const projectLabel = document.getElementById('project-name');
+if (projectLabel) projectLabel.textContent = firebaseConfig.projectId || '—';

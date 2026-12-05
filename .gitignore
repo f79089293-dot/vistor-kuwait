@@ -27,3 +27,4 @@ assets/js/firebase-env.js
 
 # ملف المشروع المضغوط المطلوب رفعه
 !thnyan-zeyad.zip
+dist/

@@ -21,13 +21,15 @@ redirects = []
   [functions."*"]
 
 [build]
-publish = "."
+publish = "dist"
 publishOrigin = "default"
 # 1) تعبئة المنتجات تلقائياً (مرة واحدة فقط — تحميها علامة products/seed-state)
 # 2) توليد assets/js/firebase-env.js من متغيّرات البيئة FIREBASE_* (لوحة Netlify)
 # 3) توليد صفحات المنتجات الثابتة من قاعدة البيانات (مع رجوع للقطة عند فشلها).
-# عند أي فشل نُكمل بالنشر (|| true) حتى لا يفشل النشر أبداً.
-command = "python3 seed_products.py || true; python3 build_env_js.py || true; python3 build_static.py --fetch || true"
+# 4) بناء dist/ النظيف: لا يُنشر أي ملف كود أو إعداد.
+# المراحل 1-3 لا تُفشل النشر (|| true)؛ المرحلة 4 يجب أن تنجح وإلا يفشل النشر
+# (أفضل من نشر موقع فارغ).
+command = "python3 seed_products.py || true; python3 build_env_js.py || true; python3 build_static.py --fetch || true; python3 build_dist.py"
 
   [build.environment]
 
