@@ -110,56 +110,8 @@ def _parse_doc(doc):
     return item
 
 
-def _product_key(p):
-    return (p.get('name') or '', str(p.get('price') or ''), p.get('desc') or '')
-
-
-def _merge_missing(products, local):
-    """دمج بترتيب يحافظ على الموضع: قاعدة البيانات لها الأولوية، وأي منتج موجود
-    في اللقطة المرفوعة وفُقدت وثيقته يُدرَج في **موضعه الأصلي** من اللقطة (لا في
-    الأسفل). يمنع اختفاء المنتجات وتغيّر ترتيبها بعد إعادة الترتيب من اللوحة."""
-    rem = products or []
-    loc = local or []
-    rem_keys = {_product_key(p) for p in rem}
-    loc_keys = {_product_key(p) for p in loc}
-    out = []
-    seen = set()
-    recovered = 0
-
-    def push_remote(p):
-        k = _product_key(p)
-        if k not in seen:
-            seen.add(k); out.append(p)
-
-    def push_local(p):
-        nonlocal recovered
-        k = _product_key(p)
-        if k not in seen:
-            seen.add(k); out.append(p); recovered += 1
-
-    i = j = 0
-    while i < len(rem) and j < len(loc):
-        rk, lk = _product_key(rem[i]), _product_key(loc[j])
-        if rk == lk:
-            push_remote(rem[i]); i += 1; j += 1
-        elif lk not in rem_keys:
-            push_local(loc[j]); j += 1
-        elif rk not in loc_keys:
-            push_remote(rem[i]); i += 1
-        else:
-            push_remote(rem[i]); i += 1
-    while i < len(rem):
-        push_remote(rem[i]); i += 1
-    while j < len(loc):
-        push_local(loc[j]); j += 1
-
-    if recovered:
-        print('products: أُعيد %d منتجاً محلياً مفقوداً من قاعدة البيانات' % recovered, flush=True)
-    return out
-
-
 def _read_snapshot():
-    """اللقطة المرفوعة (products-snapshot.json) — مرجع استرجاع المنتجات المفقودة.
+    """اللقطة المرفوعة (products-snapshot.json) — احتياطي عند فشل قاعدة البيانات.
     تُحدَّث بـ sync_products.py بعد أي تغيير شرعي (حذف/إضافة) فلا تُحيي محذوفاً."""
     try:
         with open(SNAPSHOT_FILE, 'r', encoding='utf-8') as f:
@@ -170,16 +122,19 @@ def _read_snapshot():
 
 
 def _fetch_products():
+    """المنتجات من قاعدة البيانات فقط. اللقطة الثابتة تُستخدم فقط عند فشل
+    الجلب أو رجوع القاعدة فارغة — لا تُدمج مع القاعدة (فلا تُحيي منتجاً محذوفاً)."""
     url = ('https://firestore.googleapis.com/v1/projects/%s/databases/(default)'
            '/documents/products?pageSize=300' % PROJECT_ID)
     res = _firestore_get(url)
     docs = res.get('documents', [])
     products = [_parse_doc(d) for d in docs]
-    products.sort(key=lambda p: p.get('order') or 0)  # ترتيب قاعدة البيانات أولاً
-    # لا تُسقط منتجات موجودة في اللقطة اختفت وثائقها من قاعدة البيانات (إصلاح
-    # اختفاء المنتجات بعد إعادة الترتيب) — تُدرَج في موضعها الأصلي.
-    products = _merge_missing(products, _read_snapshot())
-    for idx, p in enumerate(products):  # ترقيم متسلسل يثبّت الترتيب المدمج
+    products.sort(key=lambda p: p.get('order') or 0)
+    if not products:
+        products = _read_snapshot()
+        if products:
+            print('products: قاعدة البيانات فارغة — عرض اللقطة الاحتياطية (%d)' % len(products), flush=True)
+    for idx, p in enumerate(products):
         p['order'] = idx
     return products
 

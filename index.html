@@ -89,7 +89,8 @@
     <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <script defer src="/assets/js/firebase-client.js?v=5"></script>
-    <script defer src="/assets/js/products-store.js?v=8"></script>
+    <script defer src="/assets/js/products-local.js?v=32e4dbd3"></script>
+    <script defer src="/assets/js/products-store.js?v=9"></script>
     <script src="/assets/js/cart.js"></script>
     <style>
         * {
@@ -787,18 +788,34 @@
 
         let __productsWatchAttached = false;
 
-        // ── المزامنة: تجلب أحدث المنتجات من قاعدة البيانات وتُحدّث العرض في الخلفية ──
+        // تنبيه خفيف عند العرض من النسخة الاحتياطية
+        function showFallbackNotice() {
+            if (document.getElementById('productsFallbackNotice')) return;
+            const grid = document.getElementById('productsGrid');
+            if (!grid || !grid.parentNode) return;
+            const note = document.createElement('div');
+            note.id = 'productsFallbackNotice';
+            note.style.cssText = 'text-align:center;padding:8px 12px;margin:0 0 10px;border-radius:10px;background:#fff7e6;color:#8a5a00;font-size:13px;font-weight:600;';
+            note.textContent = 'يتم عرض نسخة محفوظة من المنتجات (تعذّر الاتصال بقاعدة البيانات).';
+            grid.parentNode.insertBefore(note, grid);
+        }
+
+        // ── المزامنة: قاعدة البيانات مرة واحدة عند التحميل، ثم الكاش، ثم الملف الثابت ──
         async function syncProductsFromDatabase(attempt) {
             attempt = attempt || 0;
             try {
-                if (typeof window.storeGetProducts !== 'function') throw new Error('products store not ready');
-                const remote = await window.storeGetProducts();
-                if (remote === null) throw new Error('products fetch failed');
-                renderProducts(remote);
-                if (!__productsWatchAttached && typeof window.storeWatchProducts === 'function') {
+                if (typeof window.storeLoadProducts !== 'function') throw new Error('products store not ready');
+                const res = await window.storeLoadProducts();
+                const items = (res && Array.isArray(res.products)) ? res.products : [];
+                if (!items.length) throw new Error('no products available');
+                renderProducts(items);
+                hidePageLoader();
+                if (res.source === 'fallback') showFallbackNotice();
+                // المتابعة اللحظية فقط عند جلب بيانات جديدة من القاعدة (توفير القراءات)
+                if (res.source === 'db' && !__productsWatchAttached && typeof window.storeWatchProducts === 'function') {
                     __productsWatchAttached = true;
-                    window.storeWatchProducts(function (items) {
-                        if (Array.isArray(items)) renderProducts(items);
+                    window.storeWatchProducts(function (list) {
+                        if (Array.isArray(list) && list.length) renderProducts(list);
                     });
                 }
             } catch (e) {
@@ -813,17 +830,34 @@
                     const delay = Math.min(1500 * Math.pow(1.6, attempt), 8000);
                     setTimeout(function () { syncProductsFromDatabase(attempt + 1); }, delay);
                 } else {
-                    showPageLoaderRetry();
+                    const fb = (typeof window.storeGetFallbackProducts === 'function')
+                        ? window.storeGetFallbackProducts() : [];
+                    if (fb.length) {
+                        renderProducts(fb);
+                        hidePageLoader();
+                        showFallbackNotice();
+                    } else {
+                        showPageLoaderRetry();
+                    }
                 }
             }
         }
 
-        // لا نعرض أي منتجات ثابتة: المصدر الوحيد هو Firestore.
+        // لا نعرض منتجات ثابتة افتراضية: القاعدة أولاً، والملف الثابت احتياطي فقط.
         startPageLoaderPhases();
         calculateTotal();
 
         document.addEventListener('DOMContentLoaded', function () {
             restoreQuantitiesFromCart();
+            // عرض فوري من كاش المتصفح قبل أي طلب شبكة (بلا وميض)
+            try {
+                const cached = (typeof window.storeGetCachedProducts === 'function')
+                    ? window.storeGetCachedProducts() : null;
+                if (cached && cached.length) {
+                    renderProducts(cached);
+                    hidePageLoader();
+                }
+            } catch (e) {}
             syncProductsFromDatabase(0);
         });
 
