@@ -55,6 +55,13 @@ except Exception as exc:
 
 APP_VERSION = 'seo-v2'
 
+# تعبئة المنتجات التلقائية مرة واحدة (خيط خلفي) — اختياري عند غياب الوحدة
+try:
+    import seed_products
+except Exception as exc:
+    seed_products = None
+    print('seed_products import FAILED: %r' % exc, flush=True)
+
 # أنواع MIME دقيقة (يحل مشكلة .js يعود text/plain في بعض البيئات)
 MIME = {
     '.html': 'text/html; charset=utf-8', '.htm': 'text/html; charset=utf-8',
@@ -153,6 +160,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     info['products_fetch_error'] = product_page._state.get('last_error')
                 except Exception as exc:
                     info['products_fetch_error'] = repr(exc)
+            if seed_products:
+                info['seed'] = seed_products.state()
             body = json.dumps(info, ensure_ascii=False).encode('utf-8')
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
@@ -331,6 +340,8 @@ class Server(socketserver.ThreadingTCPServer):
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 12001))
+    if seed_products:
+        seed_products.start_background()
     with Server(('0.0.0.0', port), Handler) as httpd:
         print(f'المشروع المدمج يعمل على المنفذ :{port}')
         print(f'  موقع العملاء:  http://localhost:{port}/')
