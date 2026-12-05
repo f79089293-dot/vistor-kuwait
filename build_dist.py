@@ -64,8 +64,9 @@ def build():
         print('خطأ: ملفات غير عامة داخل dist: %s' % leaked)
         return 1
 
-    pages = len([n for n in os.listdir(os.path.join(DIST, 'product'))
-                 if n.endswith('.html')]) if os.path.isdir(os.path.join(DIST, 'product')) else 0
+    pages = 0
+    for _, _, files in os.walk(os.path.join(DIST, 'product')):
+        pages += len([f for f in files if f.endswith('.html')])
     print('dist/ جاهز — %d صفحة منتج%s' % (
         pages, (' | ناقص: ' + ', '.join(missing)) if missing else ''))
     return 0
