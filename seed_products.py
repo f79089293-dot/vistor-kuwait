@@ -256,3 +256,13 @@ def start_background():
         _set('disabled', 'SEED_PRODUCTS=0')
         return
     threading.Thread(target=_loop, name='seed-products', daemon=True).start()
+
+
+if __name__ == '__main__':
+    # تشغيل يدوي لمرة واحدة: python3 seed_products.py
+    try:
+        print(json.dumps(run_once(), ensure_ascii=False, indent=2))
+    except HttpError as exc:
+        print(json.dumps({'status': 'error', 'code': exc.code,
+                          'detail': exc.body[:300]}, ensure_ascii=False, indent=2))
+        raise SystemExit(1)
