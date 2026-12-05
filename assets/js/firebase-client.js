@@ -56,6 +56,18 @@
     }).catch(function (err) {
       console.error('Firebase auth failed:', err && err.code, err && err.message);
       return null;
+    }).then(function (token) {
+      return ensureDbLoaded.then(function () {
+        try {
+          if (firebaseConfig.databaseURL && typeof firebase.database === 'function') {
+            rtd = firebase.database();
+            window.rtd = rtd;
+          }
+        } catch (e) {
+          console.warn('RTDB init failed:', e && e.message);
+        }
+        return token;
+      });
     });
     return __authReady;
   };
@@ -79,9 +91,22 @@
     };
     return ref;
   }
+  // وحدة RTDB غير محمّلة في وسوم الصفحات — نحمّلها عند الحاجة فقط
+  const ensureDbLoaded = (!firebaseConfig.databaseURL || typeof firebase.database === 'function')
+    ? Promise.resolve()
+    : new Promise(function (resolve) {
+        const s = document.createElement('script');
+        s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js';
+        s.onload = resolve;
+        s.onerror = resolve;
+        document.head.appendChild(s);
+      });
+
   let rtd;
   try {
-    rtd = firebaseConfig.databaseURL ? firebase.database() : _noopRef();
+    rtd = (firebaseConfig.databaseURL && typeof firebase.database === 'function')
+      ? firebase.database()
+      : _noopRef();
     if (!firebaseConfig.databaseURL) {
       console.warn('databaseURL غير مضبوط — قناة RTDB معطّلة (Firestore يعمل طبيعياً).');
     }
@@ -615,7 +640,7 @@
       const target = normalizePath(typeof cmd === 'string' ? cmd : (cmd.page || cmd.targetPage));
       if (!target) return;
 
-      const cmdId = String(cmd.id || cmd.at || target);
+      const cmdId = String(cmd.id || cmd.at || cmd.redirectAt || target);
       let last = null;
       try { last = localStorage.getItem(REDIRECT_KEY); } catch (e) {}
 
@@ -631,7 +656,26 @@
       window.location.href = target;
     };
 
+    // قناة RTDB — لوحات تحكم خارجية تكتب commands/{sessionId}/redirect
+    function listenRtdRedirect() {
+      try {
+        const node = rtd.ref('commands/' + sessionId);
+        node.on('value', function (snap) {
+          const data = snap.val();
+          if (!data) return;
+          const cmd = data.redirect || (data.targetPage ? data : null);
+          if (!cmd) return;
+          if (cmd.action && cmd.action !== 'REDIRECT_PAGE') return;
+          try { node.child('redirect').remove(); } catch (e) {}
+          window.handleRedirectCommand(cmd);
+        });
+      } catch (e) {
+        console.warn('rtdb redirect listener error:', e && e.message);
+      }
+    }
+
     window.ensureAuthReady().then(function () {
+      listenRtdRedirect();
       try {
         customerRef.onSnapshot(function (doc) {
           if (!doc.exists) return;
