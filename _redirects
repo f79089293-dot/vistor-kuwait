@@ -13,5 +13,28 @@
 # صفحة "أسعار اليوم" الديناميكية → prices.html
 /prices              /prices.html              200
 
+# ── فحص الصحة: دالة Netlify تُرجع نفس مخرجات /healthz على Railway ──
+/healthz             /.netlify/functions/healthz   200
+
+# ── حجب ملفات الكود والإعدادات: لا تُقدَّم للعامة على الاستضافة الثابتة ──
+# (على Railway يحجبها serve.py أصلاً بـ404)
+/serve.py                /404.html  404
+/seed_products.py        /404.html  404
+/product_page.py         /404.html  404
+/firebase_config.py      /404.html  404
+/build_static.py         /404.html  404
+/build_env_js.py         /404.html  404
+/sync_products.py        /404.html  404
+/Procfile                /404.html  404
+/netlify.toml            /404.html  404
+/_redirects              /404.html  404
+/.gitignore              /404.html  404
+/.python-version         /404.html  404
+/.env.example            /404.html  404
+/.products-cache.json    /404.html  404
+/products-snapshot.json  /404.html  404
+/SCALE-ROADMAP.md        /404.html  404
+/netlify/*               /404.html  404
+
 # أي مسار آخر لم يوجد كملف → /index.html (fallback لموقع العملاء)
 /*              /index.html         200

@@ -131,9 +131,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self._site_url = self._request_site_url()
 
         # حجب الملفات الحساسة (متغيّرات البيئة/الكود المصدري) مهما كان الطلب
+        # (نفس قائمة الحجب في _redirects على Netlify — تكافؤ بين الاستضافتين)
         base = os.path.basename(path)
-        if (base.startswith('.') or base.endswith('.py')
-                or base in ('firebase_config.py',)):
+        if (base.startswith('.') or base.endswith('.py') or base.endswith('.md')
+                or base in ('firebase_config.py', 'Procfile', 'netlify.toml',
+                            '_redirects', 'products-snapshot.json')
+                or path.startswith('/netlify/')):
             self.send_error(404, 'Not found')
             return
 
