@@ -3,311 +3,293 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/137ac7620d6a0407.webp</image:loc><image:title>توت ملكي طازج</image:title></image:image>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/teen-50.jpg</image:loc><image:title>عرض 50 عصفور التين</image:title></image:image>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/0c8c1ee5d479af63.webp</image:loc><image:title>عسل السدر الكويتي المميز</image:title></image:image>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/49001983e7f062e3.webp</image:loc><image:title>عسل السدر الكويتي المميز</image:title></image:image>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/6788ecc768d939f1.jpg</image:loc><image:title>تمر خلاص جامبو</image:title></image:image>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/93a934c2e2679fac.jpg</image:loc><image:title>حمام زاجل</image:title></image:image>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/93a934c2e2679fac.jpg</image:loc><image:title>حمام زاجل</image:title></image:image>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/effb0bf6403e9c9a.jpg</image:loc><image:title>تين اخضر العبدلي الفاخر</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/137ac7620d6a0407.webp</image:loc><image:title>توت ملكي طازج</image:title></image:image>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/0c8c1ee5d479af63.webp</image:loc><image:title>عسل السدر الكويتي المميز 500 غرام</image:title></image:image>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/49001983e7f062e3.webp</image:loc><image:title>عسل السدر الكويتي المميز 250 غرام</image:title></image:image>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/teen-50.jpg</image:loc><image:title>عرض 50 عصفور التين</image:title></image:image>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/6788ecc768d939f1.webp</image:loc><image:title>تمر خلاص جامبو</image:title></image:image>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/93a934c2e2679fac.webp</image:loc><image:title>حمام زاجل - بوكس 20 حمامة</image:title></image:image>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/93a934c2e2679fac.webp</image:loc><image:title>حمام زاجل - بوكس 10 حمامات</image:title></image:image>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/effb0bf6403e9c9a.webp</image:loc><image:title>تين اخضر العبدلي الفاخر</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/prices</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/prices</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/prices"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/prices"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/prices"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/prices"/>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/cartepage.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/cartepage.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/cartepage.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/cartepage.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/cartepage.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/cartepage.html"/>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/terms.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/terms.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/terms.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/terms.html"/>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/privacy.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/privacy.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/privacy.html"/>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/returns.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/returns.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/returns.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/returns.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/returns.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/returns.html"/>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/pvPnj5vZw8zujIWVvBZo/twt-mlky-tazj</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/pvPnj5vZw8zujIWVvBZo/twt-mlky-tazj</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/pvPnj5vZw8zujIWVvBZo/twt-mlky-tazj"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/pvPnj5vZw8zujIWVvBZo/twt-mlky-tazj"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/137ac7620d6a0407.webp</image:loc><image:title>توت ملكي طازج</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/pvPnj5vZw8zujIWVvBZo/twt-mlky-tazj"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/pvPnj5vZw8zujIWVvBZo/twt-mlky-tazj"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/137ac7620d6a0407.webp</image:loc><image:title>توت ملكي طازج</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/0RXU1JPLMCTycajK5UwR/ard-50-asfwr-altyn</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/loesbyo7vHo9InRezI1g/asl-alsdr-alkwyty-almmyz-500-ghram</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/0RXU1JPLMCTycajK5UwR/ard-50-asfwr-altyn"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/0RXU1JPLMCTycajK5UwR/ard-50-asfwr-altyn"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/teen-50.jpg</image:loc><image:title>عرض 50 عصفور التين</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/loesbyo7vHo9InRezI1g/asl-alsdr-alkwyty-almmyz-500-ghram"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/loesbyo7vHo9InRezI1g/asl-alsdr-alkwyty-almmyz-500-ghram"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/0c8c1ee5d479af63.webp</image:loc><image:title>عسل السدر الكويتي المميز 500 غرام</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/loesbyo7vHo9InRezI1g/asl-alsdr-alkwyty-almmyz</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/flkFwemf1bycshXSv2AJ/asl-alsdr-alkwyty-almmyz-250-ghram</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/loesbyo7vHo9InRezI1g/asl-alsdr-alkwyty-almmyz"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/loesbyo7vHo9InRezI1g/asl-alsdr-alkwyty-almmyz"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/0c8c1ee5d479af63.webp</image:loc><image:title>عسل السدر الكويتي المميز</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/flkFwemf1bycshXSv2AJ/asl-alsdr-alkwyty-almmyz-250-ghram"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/flkFwemf1bycshXSv2AJ/asl-alsdr-alkwyty-almmyz-250-ghram"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/49001983e7f062e3.webp</image:loc><image:title>عسل السدر الكويتي المميز 250 غرام</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/flkFwemf1bycshXSv2AJ/asl-alsdr-alkwyty-almmyz</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/21rBvYjGHYuU7e05merX/ard-50-asfwr-altyn</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/flkFwemf1bycshXSv2AJ/asl-alsdr-alkwyty-almmyz"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/flkFwemf1bycshXSv2AJ/asl-alsdr-alkwyty-almmyz"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/49001983e7f062e3.webp</image:loc><image:title>عسل السدر الكويتي المميز</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/21rBvYjGHYuU7e05merX/ard-50-asfwr-altyn"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/21rBvYjGHYuU7e05merX/ard-50-asfwr-altyn"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/teen-50.jpg</image:loc><image:title>عرض 50 عصفور التين</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/chNFHFvTno27Rni4dA3k/tmr-khlas-jambw</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/chNFHFvTno27Rni4dA3k/tmr-khlas-jambw</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/chNFHFvTno27Rni4dA3k/tmr-khlas-jambw"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/chNFHFvTno27Rni4dA3k/tmr-khlas-jambw"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/6788ecc768d939f1.jpg</image:loc><image:title>تمر خلاص جامبو</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/chNFHFvTno27Rni4dA3k/tmr-khlas-jambw"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/chNFHFvTno27Rni4dA3k/tmr-khlas-jambw"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/6788ecc768d939f1.webp</image:loc><image:title>تمر خلاص جامبو</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/xIKpzPzXEb4vyqb56tkq/hmam-zajl</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/xIKpzPzXEb4vyqb56tkq/hmam-zajl---bwks-20-hmamh</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/xIKpzPzXEb4vyqb56tkq/hmam-zajl"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/xIKpzPzXEb4vyqb56tkq/hmam-zajl"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/93a934c2e2679fac.jpg</image:loc><image:title>حمام زاجل</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/xIKpzPzXEb4vyqb56tkq/hmam-zajl---bwks-20-hmamh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/xIKpzPzXEb4vyqb56tkq/hmam-zajl---bwks-20-hmamh"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/93a934c2e2679fac.webp</image:loc><image:title>حمام زاجل - بوكس 20 حمامة</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/p9mSIOsF32G0cilWQnvt/hmam-zajl</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/p9mSIOsF32G0cilWQnvt/hmam-zajl---bwks-10-hmamat</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/p9mSIOsF32G0cilWQnvt/hmam-zajl"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/p9mSIOsF32G0cilWQnvt/hmam-zajl"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/93a934c2e2679fac.jpg</image:loc><image:title>حمام زاجل</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/p9mSIOsF32G0cilWQnvt/hmam-zajl---bwks-10-hmamat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/p9mSIOsF32G0cilWQnvt/hmam-zajl---bwks-10-hmamat"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/93a934c2e2679fac.webp</image:loc><image:title>حمام زاجل - بوكس 10 حمامات</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/5cfFS0nEJ8E6zVLtONSc/tyn-akhdr-alabdly-alfakhr</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/5cfFS0nEJ8E6zVLtONSc/tyn-akhdr-alabdly-alfakhr</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/5cfFS0nEJ8E6zVLtONSc/tyn-akhdr-alabdly-alfakhr"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/5cfFS0nEJ8E6zVLtONSc/tyn-akhdr-alabdly-alfakhr"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/effb0bf6403e9c9a.jpg</image:loc><image:title>تين اخضر العبدلي الفاخر</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/5cfFS0nEJ8E6zVLtONSc/tyn-akhdr-alabdly-alfakhr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/5cfFS0nEJ8E6zVLtONSc/tyn-akhdr-alabdly-alfakhr"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/effb0bf6403e9c9a.webp</image:loc><image:title>تين اخضر العبدلي الفاخر</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/3dJVqXNWYIAS9qOjamCA/smk-alblty</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/3dJVqXNWYIAS9qOjamCA/smk-alblty</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/3dJVqXNWYIAS9qOjamCA/smk-alblty"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/3dJVqXNWYIAS9qOjamCA/smk-alblty"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/464d07923446889b.webp</image:loc><image:title>سمك البلطي</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/3dJVqXNWYIAS9qOjamCA/smk-alblty"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/3dJVqXNWYIAS9qOjamCA/smk-alblty"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/464d07923446889b.webp</image:loc><image:title>سمك البلطي</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/9kO1qx9xwOQxaUPIWIJe/byd-djaj-arby</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/9kO1qx9xwOQxaUPIWIJe/byd-djaj-arby</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/9kO1qx9xwOQxaUPIWIJe/byd-djaj-arby"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/9kO1qx9xwOQxaUPIWIJe/byd-djaj-arby"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/2c4404c7422c6f9b.webp</image:loc><image:title>بيض دجاج عربي</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/9kO1qx9xwOQxaUPIWIJe/byd-djaj-arby"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/9kO1qx9xwOQxaUPIWIJe/byd-djaj-arby"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/2c4404c7422c6f9b.webp</image:loc><image:title>بيض دجاج عربي</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/v7flepe09O840aJcMmlw/ard-tmr-alsqay-almlky</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/v7flepe09O840aJcMmlw/ard-tmr-alsqay-almlky</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/v7flepe09O840aJcMmlw/ard-tmr-alsqay-almlky"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/v7flepe09O840aJcMmlw/ard-tmr-alsqay-almlky"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/sakey-5.jpg</image:loc><image:title>عرض تمر الصقعي الملكي</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/v7flepe09O840aJcMmlw/ard-tmr-alsqay-almlky"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/v7flepe09O840aJcMmlw/ard-tmr-alsqay-almlky"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/sakey-5.jpg</image:loc><image:title>عرض تمر الصقعي الملكي</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/hL12T9KFTb15dqYivRLk/ard-rbyan-10-kylw</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/YFQkJbigZpNIO63IZtAv/ard-altyn-alakhdr-alfakhr</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/hL12T9KFTb15dqYivRLk/ard-rbyan-10-kylw"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/hL12T9KFTb15dqYivRLk/ard-rbyan-10-kylw"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/9d347f7215403ff3.avif</image:loc><image:title>عرض ربيان 10 كيلو</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/YFQkJbigZpNIO63IZtAv/ard-altyn-alakhdr-alfakhr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/YFQkJbigZpNIO63IZtAv/ard-altyn-alakhdr-alfakhr"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/teen-3.jpg</image:loc><image:title>عرض التين الأخضر الفاخر</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/NevFP4IX6CIN7N85sGhz/ard-rbyan-10-kylw</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/aYLUz1zdzt7RWRkuyJlI/ard-tmr-alkhlas-almkbws</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/NevFP4IX6CIN7N85sGhz/ard-rbyan-10-kylw"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/NevFP4IX6CIN7N85sGhz/ard-rbyan-10-kylw"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/products/9d347f7215403ff3.avif</image:loc><image:title>عرض ربيان 10 كيلو</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/aYLUz1zdzt7RWRkuyJlI/ard-tmr-alkhlas-almkbws"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/aYLUz1zdzt7RWRkuyJlI/ard-tmr-alkhlas-almkbws"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/khals-8.jpg</image:loc><image:title>عرض تمر الخلاص المكبوس</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/IE3CVwu8yYLa4yGaIyZX/ard-kl-alkwyt-aljdyd</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/hL12T9KFTb15dqYivRLk/ard-rbyan-10-kylw---hjm-mtwst</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/IE3CVwu8yYLa4yGaIyZX/ard-kl-alkwyt-aljdyd"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/IE3CVwu8yYLa4yGaIyZX/ard-kl-alkwyt-aljdyd"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/kuwaiti-jumbo-robian-10kg-new.jpg</image:loc><image:title>عرض كل الكويت الجديد</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/hL12T9KFTb15dqYivRLk/ard-rbyan-10-kylw---hjm-mtwst"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/hL12T9KFTb15dqYivRLk/ard-rbyan-10-kylw---hjm-mtwst"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/9d347f7215403ff3.webp</image:loc><image:title>عرض ربيان 10 كيلو - حجم متوسط</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/UdTfnlYD5a6Dtapsx50X/ard-altyn-alakhdr-alfakhr</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/IE3CVwu8yYLa4yGaIyZX/ard-kl-alkwyt-aljdyd</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/UdTfnlYD5a6Dtapsx50X/ard-altyn-alakhdr-alfakhr"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/UdTfnlYD5a6Dtapsx50X/ard-altyn-alakhdr-alfakhr"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/teen-3.jpg</image:loc><image:title>عرض التين الأخضر الفاخر</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/IE3CVwu8yYLa4yGaIyZX/ard-kl-alkwyt-aljdyd"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/IE3CVwu8yYLa4yGaIyZX/ard-kl-alkwyt-aljdyd"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/kuwaiti-jumbo-robian-10kg-new.jpg</image:loc><image:title>عرض كل الكويت الجديد</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/oxwzLAssC2DS5Z6omexd/twt-fakhr-tazj</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/NevFP4IX6CIN7N85sGhz/ard-rbyan-10-kylw---hjm-kbyr</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/oxwzLAssC2DS5Z6omexd/twt-fakhr-tazj"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/oxwzLAssC2DS5Z6omexd/twt-fakhr-tazj"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/kuwaiti-jumbo-robian-10kg-new.jpg</image:loc><image:title>توت فاخر طازج</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/NevFP4IX6CIN7N85sGhz/ard-rbyan-10-kylw---hjm-kbyr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/NevFP4IX6CIN7N85sGhz/ard-rbyan-10-kylw---hjm-kbyr"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/products/9d347f7215403ff3.webp</image:loc><image:title>عرض ربيان 10 كيلو - حجم كبير</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/vOdeQqWClNdTSLEebQNn/ard-tmr-alsqay-almlky</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/mYacbAoh78n05fBn5RRu/ard-5-btat-frnsy</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/vOdeQqWClNdTSLEebQNn/ard-tmr-alsqay-almlky"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/vOdeQqWClNdTSLEebQNn/ard-tmr-alsqay-almlky"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/sakey-5.jpg</image:loc><image:title>عرض تمر الصقعي الملكي</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/mYacbAoh78n05fBn5RRu/ard-5-btat-frnsy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/mYacbAoh78n05fBn5RRu/ard-5-btat-frnsy"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/batt-5.jpg</image:loc><image:title>عرض 5 بطات فرنسي</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/HA4OIdSTZHUW4MXRyyyi/ard-tmr-alkhlas-almkbws</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/3Y318d2q1lRijCweDZgD/ard-10-btat-frnsy</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/HA4OIdSTZHUW4MXRyyyi/ard-tmr-alkhlas-almkbws"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/HA4OIdSTZHUW4MXRyyyi/ard-tmr-alkhlas-almkbws"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/khals-8.jpg</image:loc><image:title>عرض تمر الخلاص المكبوس</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/3Y318d2q1lRijCweDZgD/ard-10-btat-frnsy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/3Y318d2q1lRijCweDZgD/ard-10-btat-frnsy"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/batt-10.jpg</image:loc><image:title>عرض 10 بطات فرنسي</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/QtwPwXd7q7qEu9AdJXdM/ard-5-btat-frnsy</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/x1LoJzT5vmlKGcyhUwX4/bth-frnsy</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/QtwPwXd7q7qEu9AdJXdM/ard-5-btat-frnsy"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/QtwPwXd7q7qEu9AdJXdM/ard-5-btat-frnsy"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/batt-5.jpg</image:loc><image:title>عرض 5 بطات فرنسي</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/x1LoJzT5vmlKGcyhUwX4/bth-frnsy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/x1LoJzT5vmlKGcyhUwX4/bth-frnsy"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/batt-1.jpg</image:loc><image:title>بطة فرنسي</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/RdKqJs887cn2idlDVjMo/ard-10-btat-frnsy</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/Rwyqq8v6uSVT74YmJcJu/bwks-5-hmamat</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/RdKqJs887cn2idlDVjMo/ard-10-btat-frnsy"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/RdKqJs887cn2idlDVjMo/ard-10-btat-frnsy"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/batt-10.jpg</image:loc><image:title>عرض 10 بطات فرنسي</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/Rwyqq8v6uSVT74YmJcJu/bwks-5-hmamat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/Rwyqq8v6uSVT74YmJcJu/bwks-5-hmamat"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/hamam-10.jpg</image:loc><image:title>بوكس 5 حمامات</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/uLLXdPjorr65XLhST6SH/bth-frnsy</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/mkGyZByzrDeR02tLPN5N/bwks-10-hmamat</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/uLLXdPjorr65XLhST6SH/bth-frnsy"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/uLLXdPjorr65XLhST6SH/bth-frnsy"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/batt-1.jpg</image:loc><image:title>بطة فرنسي</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/mkGyZByzrDeR02tLPN5N/bwks-10-hmamat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/mkGyZByzrDeR02tLPN5N/bwks-10-hmamat"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/hamam-10.jpg</image:loc><image:title>بوكس 10 حمامات</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/lcseewwUsiqhUr4nA0aJ/bwks-5-hmamat</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/sAXD2bZ5XETmiamlktPX/bwks-20-hmamh</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/lcseewwUsiqhUr4nA0aJ/bwks-5-hmamat"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/lcseewwUsiqhUr4nA0aJ/bwks-5-hmamat"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/hamam-10.jpg</image:loc><image:title>بوكس 5 حمامات</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/sAXD2bZ5XETmiamlktPX/bwks-20-hmamh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/sAXD2bZ5XETmiamlktPX/bwks-20-hmamh"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/hamam-20.jpg</image:loc><image:title>بوكس 20 حمامة</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/1Ymv1x497gES7nyA9oBJ/bwks-10-hmamat</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/vEEfaaVImuwesArw5h2A/bwks-10-hmamat-zajl</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/1Ymv1x497gES7nyA9oBJ/bwks-10-hmamat"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/1Ymv1x497gES7nyA9oBJ/bwks-10-hmamat"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/hamam-10.jpg</image:loc><image:title>بوكس 10 حمامات</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/vEEfaaVImuwesArw5h2A/bwks-10-hmamat-zajl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/vEEfaaVImuwesArw5h2A/bwks-10-hmamat-zajl"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/zagel-10.jpg</image:loc><image:title>بوكس 10 حمامات زاجل</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/qA86MBm1uRVgB3b2XaLo/bwks-20-hmamh</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/Lz6Q4CKw5ITfSGRnGXs3/albwks-alsghyr---smk-alblty</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/qA86MBm1uRVgB3b2XaLo/bwks-20-hmamh"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/qA86MBm1uRVgB3b2XaLo/bwks-20-hmamh"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/hamam-20.jpg</image:loc><image:title>بوكس 20 حمامة</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/Lz6Q4CKw5ITfSGRnGXs3/albwks-alsghyr---smk-alblty"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/Lz6Q4CKw5ITfSGRnGXs3/albwks-alsghyr---smk-alblty"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/bolti-5.jpg</image:loc><image:title>البوكس الصغير - سمك البلطي</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/9MEbIYhMrMwkMG45DULX/bwks-10-hmamat-zajl</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/fDwe1T8XsLL1rHh7eD5Q/albwks-alkbyr---smk-alblty</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/9MEbIYhMrMwkMG45DULX/bwks-10-hmamat-zajl"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/9MEbIYhMrMwkMG45DULX/bwks-10-hmamat-zajl"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/zagel-10.jpg</image:loc><image:title>بوكس 10 حمامات زاجل</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/fDwe1T8XsLL1rHh7eD5Q/albwks-alkbyr---smk-alblty"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/fDwe1T8XsLL1rHh7eD5Q/albwks-alkbyr---smk-alblty"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/bolti-10.jpg</image:loc><image:title>البوكس الكبير - سمك البلطي</image:title></image:image>
   </url>
   <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/c8MSyoJkwfJRd1yhRpyj/albwks-alsghyr---smk-alblty</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://althenayanfarms.app/product/UJtUaF9LJvmMJZlYwDX2/bwks-10-djaj-arby-sasw</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/c8MSyoJkwfJRd1yhRpyj/albwks-alsghyr---smk-alblty"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/c8MSyoJkwfJRd1yhRpyj/albwks-alsghyr---smk-alblty"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/bolti-5.jpg</image:loc><image:title>البوكس الصغير - سمك البلطي</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/os9amzt3XcZx4X0Rthbo/albwks-alkbyr---smk-alblty</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/os9amzt3XcZx4X0Rthbo/albwks-alkbyr---smk-alblty"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/os9amzt3XcZx4X0Rthbo/albwks-alkbyr---smk-alblty"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/bolti-10.jpg</image:loc><image:title>البوكس الكبير - سمك البلطي</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/ZVqIwxofEXk9OvMuocFu/bwks-10-djaj-arby-sasw</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/ZVqIwxofEXk9OvMuocFu/bwks-10-djaj-arby-sasw"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/product/ZVqIwxofEXk9OvMuocFu/bwks-10-djaj-arby-sasw"/>
-    <image:image><image:loc>https://work-1-hdckbpesicoyaels.prod-runtime.all-hands.dev/assets/images/saso-8.jpg</image:loc><image:title>بوكس 10 دجاج عربي ساسو</image:title></image:image>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://althenayanfarms.app/product/UJtUaF9LJvmMJZlYwDX2/bwks-10-djaj-arby-sasw"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://althenayanfarms.app/product/UJtUaF9LJvmMJZlYwDX2/bwks-10-djaj-arby-sasw"/>
+    <image:image><image:loc>https://althenayanfarms.app/assets/images/saso-8.jpg</image:loc><image:title>بوكس 10 دجاج عربي ساسو</image:title></image:image>
   </url>
 </urlset>
