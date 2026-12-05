@@ -30,7 +30,10 @@ import firebase_config
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SNAPSHOT_FILE = os.path.join(ROOT, 'products-snapshot.json')
-SEED_FLAG_PATH = 'documents/meta/seed'
+# مسار علامة "تمت التعبئة" ومسار إصدار الكاش — قابلان للتخصيص عبر env
+# (لمن تستخدم قواعد Firestore أسماء مجموعات مختلفة).
+DEFAULT_FLAG_DOC = 'meta/seed'
+DEFAULT_VERSION_DOC = 'meta/products'
 
 _state = {'status': 'idle', 'detail': None, 'count': None, 'added': None, 'at': None}
 
@@ -96,6 +99,14 @@ def _http_json(method, url, payload=None, token=None, timeout=30):
     return json.loads(raw) if raw else {}
 
 
+def _flag_doc():
+    return _env('SEED_FLAG_DOC', default=DEFAULT_FLAG_DOC)
+
+
+def _version_doc():
+    return _env('SEED_VERSION_DOC', default=DEFAULT_VERSION_DOC)
+
+
 def _doc_url(project, path):
     return ('https://firestore.googleapis.com/v1/projects/%s'
             '/databases/(default)/%s' % (project, path))
@@ -126,7 +137,7 @@ def _load_snapshot():
 
 def _seed_done(project, token):
     try:
-        doc = _http_json('GET', _doc_url(project, SEED_FLAG_PATH), token=token)
+        doc = _http_json('GET', _doc_url(project, 'documents/' + _flag_doc()), token=token)
     except HttpError as exc:
         if exc.code == 404:
             return False
@@ -171,13 +182,17 @@ def _mark_done(project, token, count, source):
         'source': {'stringValue': source},
         'seededAt': {'timestampValue': _now_iso()},
     }}
-    _http_json('PATCH', _doc_url(project, SEED_FLAG_PATH), body, token=token)
+    _http_json('PATCH', _doc_url(project, 'documents/' + _flag_doc()), body, token=token)
 
 
 def _bump_cache_version(project, token):
-    """رفع إصدار كاش المنتجات حتى يرى الزوار القائمة الجديدة فوراً."""
+    """رفع إصدار كاش المنتجات حتى يرى الزوار القائمة الجديدة فوراً.
+    تحسين اختياري: فشله لا يُفشل التعبئة."""
     body = {'fields': {'version': {'stringValue': str(int(time.time() * 1000))}}}
-    _http_json('PATCH', _doc_url(project, 'documents/meta/products'), body, token=token)
+    try:
+        _http_json('PATCH', _doc_url(project, 'documents/' + _version_doc()), body, token=token)
+    except Exception as exc:
+        _log('تعذّر رفع إصدار الكاش (غير حرج): %r' % exc)
 
 
 def run_once():
@@ -200,7 +215,14 @@ def run_once():
 
     token = _sign_in(api_key, email, password)
 
-    if _seed_done(project, token):
+    try:
+        already = _seed_done(project, token)
+    except HttpError as exc:
+        if exc.code == 403:
+            return _set('error', 'قواعد Firestore تمنع الوصول إلى %s — أضف قاعدة '
+                        'تسمح بالقراءة والكتابة لهذه المجموعة' % _flag_doc())
+        raise
+    if already:
         return _set('already', 'العلامة موجودة — لن تُعاد التعبئة')
 
     documents = _list_products(project, token)
