@@ -78,3 +78,37 @@ Netlify يقدّم الملف قبل تطبيق القاعدة (يحتاج `!` �
 **مهم:** عند تعديل `firebase-client.js` ارفع `?v=` (الحالي `7`) في كل الصفحات **وفي
 `_REDIRECT_WATCH` داخل `product_page.py`**، ثم `python3 build_static.py --fetch && python3 build_dist.py`.
 عند تعديل `admin/assets/js/app.js` ارفع `?v=` في `admin/index.html` (الحالي `9`).
+
+## 🔧 RTDB كان معطّلاً بصمت: وحدة database غير محمّلة (إصلاح جذري)
+
+**العَرَض:** لوحة تحكم **خارجية** تكتب أمر التوجيه في RTDB
+(`commands/{sessionId}/redirect`) — والعميل لا يتحرك إطلاقاً، بلا أي خطأ.
+
+**السبب الجذري:** `assets/js/firebase-client.js` ينشئ `rtd` عبر
+`firebase.database()`، لكن الصفحات تحمّل فقط `firebase-app/auth/firestore-compat`.
+`firebase.database` غير معرّفة → الاستثناء يُلتقط → `rtd = _noopRef()`.
+كل ما يمرّ بـ `rtd` كان **يُهمَل بصمت**: قراءة `commands/`، وكتابة `sessions/{id}`،
+و`presence/`. (لهذا لم تكن اللوحات الخارجية ترى الزائر ولا توجّهه.)
+
+**الحل:**
+- `ensureDbLoaded`: تحميل `firebase-database-compat.js` ديناميكياً عند وجود `databaseURL`.
+- داخل سلسلة `ensureAuthReady()`: بعد المصادقة يُعاد `rtd = firebase.database()`،
+  فيكون المرجع حقيقياً قبل `initFirebaseSession()` وقبل `listenRtdRedirect()`.
+- رُفع `firebase-client.js?v=` إلى **9**.
+
+**كيف تتحقق سريعاً أن RTDB حقيقي وليس noop** (من وحدة تحكم المتصفح):
+```js
+ensureAuthReady().then(() => console.log(window.rtd.key, String(window.rtd.ref('/'))))
+// حقيقي: null  https://<project>-default-rtdb.firebaseio.com
+// noop  : null  [object Object]
+```
+
+**قناتا التوجيه المدعومتان الآن** (كلتاهما تُنفَّذ مرة واحدة ثم تُحذف):
+| القناة | المسار | من يكتبها |
+|---|---|---|
+| Firestore | `customers/{sid}.redirect = {page,targetPage,at,id}` | اللوحة المدمجة (`admin/`) |
+| RTDB | `commands/{sid}/redirect = {action,targetPage,redirectAt}` | اللوحات الخارجية |
+
+**ملاحظة عن قواعد RTDB:** الحساب الحالي يقرأ `sessions/{id}` بنجاح لكن قراءة
+`sessions` كاملة مرفوضة (`permission_denied`). إن لم تُظهر اللوحة الخارجية قائمة
+الزوار، فالسبب قواعد RTDB لا الكود.
