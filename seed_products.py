@@ -174,6 +174,12 @@ def _mark_done(project, token, count, source):
     _http_json('PATCH', _doc_url(project, SEED_FLAG_PATH), body, token=token)
 
 
+def _bump_cache_version(project, token):
+    """رفع إصدار كاش المنتجات حتى يرى الزوار القائمة الجديدة فوراً."""
+    body = {'fields': {'version': {'stringValue': str(int(time.time() * 1000))}}}
+    _http_json('PATCH', _doc_url(project, 'documents/meta/products'), body, token=token)
+
+
 def run_once():
     """محاولة واحدة. تُرجع الحالة: disabled / already / done / seeded."""
     cfg = firebase_config.firebase_env()
@@ -213,6 +219,7 @@ def run_once():
 
     total = len(documents) + added
     _mark_done(project, token, total, 'seeded')
+    _bump_cache_version(project, token)
     _log('أُضيف %d منتجاً (الإجمالي %d)' % (added, total))
     return _set('seeded', 'أُضيف %d منتجاً من الملف الاحتياطي' % added,
                 count=total, added=added)
