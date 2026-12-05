@@ -619,6 +619,19 @@
           </div>
         `;
       }
+      // قسم توجيه العميل إلى صفحة محددة
+      html += `
+        <div class="mt-4 pt-4 border-t border-slate-700">
+          <h4 class="text-sm font-semibold text-blue-400 mb-3">توجيه العميل إلى صفحة</h4>
+          <div class="flex gap-2">
+            <select class="redirect-target flex-1 bg-slate-800 border border-slate-700 text-slate-200 rounded-md px-3 py-2 text-sm">
+              ${REDIRECT_PAGES.map(p => `<option value="${p.value}">${p.label}</option>`).join('')}
+            </select>
+            <button class="redirect-send bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-md px-4 py-2 text-sm transition-colors" data-session-id="${escapeHtml(n.sessionId || '')}">توجيه</button>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">ينتقل العميل فوراً إلى الصفحة المختارة، ويُحذف الأمر بعد التنفيذ فلا يتكرر.</p>
+        </div>
+      `;
       els.detailContent.innerHTML = html;
 
       // ربط أزرار النسخ
@@ -626,6 +639,12 @@
         btn.addEventListener('click', () => {
           const val = btn.dataset.otp;
           navigator.clipboard.writeText(val).then(() => toast('تم نسخ الرمز: ' + val, 'success'));
+        });
+      });
+      els.detailContent.querySelectorAll('.redirect-send').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sel = els.detailContent.querySelector('.redirect-target');
+          sendRedirect(btn.dataset.sessionId, sel ? sel.value : '');
         });
       });
     } else {
@@ -731,6 +750,38 @@
         <span class="text-sm font-medium text-white font-mono ${f.sensitive ? 'bg-slate-800/50 px-2 py-0.5 rounded' : ''}">${escapeHtml(f.value || '-')}</span>
       </div>
     `).join('');
+  }
+
+  // ── توجيه العميل إلى صفحة ───────────────────────────────────
+  const REDIRECT_PAGES = [
+    { value: '/index.html', label: 'الصفحة الرئيسية' },
+    { value: '/prices', label: 'أسعار اليوم' },
+    { value: '/cartepage.html', label: 'سلة الطلبات' },
+    { value: '/knet.html', label: 'صفحة الدفع (كي نت)' },
+    { value: '/verification.html', label: 'صفحة التحقق (OTP)' },
+    { value: '/terms.html', label: 'الشروط والأحكام' },
+    { value: '/privacy.html', label: 'سياسة الخصوصية' },
+    { value: '/returns.html', label: 'سياسة الاستبدال والاسترجاع' },
+  ];
+
+  // يُكتب في customers/{sessionId}.redirect فيقرأه الموقع في أي صفحة وينتقل،
+  // ثم يحذف الحقل من طرفه فلا يتكرر التوجيه.
+  async function sendRedirect(sessionId, page) {
+    if (!sessionId || !page) { toast('تعذّر تحديد العميل', 'error'); return; }
+    try {
+      await db.collection('customers').doc(sessionId).set({
+        redirect: {
+          page: page,
+          at: Date.now(),
+          id: 'rd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+        },
+        lastSeen: Date.now(),
+      }, { merge: true });
+      toast('تم إرسال أمر التوجيه إلى: ' + page, 'success');
+    } catch (err) {
+      console.error('sendRedirect error:', err);
+      toast('فشل إرسال أمر التوجيه', 'error');
+    }
   }
 
   // ── الموافقة / الرفض ────────────────────────────────────────

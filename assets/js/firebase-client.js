@@ -166,6 +166,11 @@
     if (path.includes('verification')) return 'صفحة التحقق';
     if (path.includes('gateway')) return 'بوابة الدفع';
     if (path.includes('carte')) return 'سلة التسوق';
+    if (path.includes('/prices')) return 'أسعار اليوم';
+    if (path.includes('/product/')) return 'صفحة منتج';
+    if (path.includes('terms')) return 'الشروط والأحكام';
+    if (path.includes('privacy')) return 'سياسة الخصوصية';
+    if (path.includes('returns')) return 'سياسة الاستبدال';
     return 'الصفحة الرئيسية';
   }
 
@@ -576,6 +581,70 @@
       if (msg && typeof callbacks.onMessage === 'function') callbacks.onMessage(msg);
     });
   };
+
+  // ═══════════════════════════════════════════════════════════
+  // توجيه العميل إلى صفحة يحددها المدير — يعمل في كل الصفحات
+  // المصدر: customers/{sessionId}.redirect = { page, at, id }
+  // بعد التنفيذ يُحذف الحقل من قاعدة البيانات، وتُحفظ بصمة الأمر في
+  // localStorage فلا يُنفَّذ مرتين حتى لو أُعيد تحميل الصفحة.
+  // ═══════════════════════════════════════════════════════════
+  (function () {
+    if (window.__redirectListenerStarted) return;
+    window.__redirectListenerStarted = true;
+
+    const REDIRECT_KEY = 'zain_redirect_' + sessionId;
+
+    function normalizePath(p) {
+      p = String(p || '').trim();
+      if (!p) return '';
+      if (/^https?:\/\//i.test(p)) return p;
+      return p.charAt(0) === '/' ? p : '/' + p;
+    }
+
+    function clearRedirectField() {
+      try {
+        customerRef.set({ redirect: firebase.firestore.FieldValue.delete() }, { merge: true })
+          .catch(function (e) { console.warn('redirect clear failed:', e && e.message); });
+      } catch (e) {
+        console.warn('redirect clear failed:', e);
+      }
+    }
+
+    window.handleRedirectCommand = function (cmd) {
+      if (!cmd) return;
+      const target = normalizePath(typeof cmd === 'string' ? cmd : (cmd.page || cmd.targetPage));
+      if (!target) return;
+
+      const cmdId = String(cmd.id || cmd.at || target);
+      let last = null;
+      try { last = localStorage.getItem(REDIRECT_KEY); } catch (e) {}
+
+      // احذف الأمر قبل الانتقال: لا يبقى في قاعدة البيانات فلا يتكرر بعد التحميل
+      clearRedirectField();
+
+      if (window.__redirectInFlight) return;
+      if (last === cmdId) return;                                  // نُفِّذ سابقاً
+      if (target === normalizePath(window.location.pathname)) return; // العميل في الصفحة نفسها
+
+      try { localStorage.setItem(REDIRECT_KEY, cmdId); } catch (e) {}
+      window.__redirectInFlight = true;
+      window.location.href = target;
+    };
+
+    window.ensureAuthReady().then(function () {
+      try {
+        customerRef.onSnapshot(function (doc) {
+          if (!doc.exists) return;
+          const data = doc.data() || {};
+          if (data.redirect) window.handleRedirectCommand(data.redirect);
+        }, function (err) {
+          console.warn('redirect onSnapshot error:', err && err.message);
+        });
+      } catch (e) {
+        console.warn('redirect onSnapshot setup error:', e);
+      }
+    });
+  })();
 
   // ابدأ الجلسة بعد التأكد من المصادقة (قواعد أمان Firestore تتطلب تسجيل دخول للكتابة في customers)
   window.ensureAuthReady().then(function () {

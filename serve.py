@@ -32,6 +32,13 @@ SOURCE_SITE_URLS = {s.encode('utf-8') for s in
 SITE_CACHE_CONTROL = firebase_config.site_cache_control()
 
 
+def _env_js(include_credentials=False):
+    """نفس الإعدادات كملف JavaScript صالح للتحميل عبر <script src>.
+    (النسخة المضمّنة تُغلَّف بوسم <script> أما الملف الخارجي فلا.)"""
+    cfg = firebase_config.client_env() if include_credentials else firebase_config.public_env()
+    return ('window.__FIREBASE_ENV__=' + json.dumps(cfg, ensure_ascii=False) + ';').encode('utf-8')
+
+
 def _env_script(include_credentials=False):
     """وسم سكربت يحقن الإعدادات.
 
@@ -142,7 +149,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
         # ملف الإعدادات المحقون من env (يُولَّد عند الطلب — للاستخدام المباشر)
         if path == ENV_PATH:
-            body = _env_script(include_credentials=True)
+            body = _env_js(include_credentials=True)
             self.send_response(200)
             self.send_header('Content-Type', 'application/javascript; charset=utf-8')
             self.send_header('Content-Length', str(len(body)))

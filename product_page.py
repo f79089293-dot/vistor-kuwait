@@ -531,7 +531,7 @@ def render_product_html(product, all_products):
         'img': product_img_url(product) if product.get('img') else '/assets/images/nfc2.png'
     }, ensure_ascii=False)
 
-    return _PAGE.format(
+    return _with_redirect_watch(_PAGE.format(
         title=escape(title), meta_desc=escape(meta_desc), meta_keys=escape(meta_keys),
         canonical=url, site_name=escape(SITE_NAME), img_abs=escape(img_abs),
         img_rel=escape(img_rel), img_alt=escape('%s - %s الكويت' % (name, SITE_NAME)),
@@ -541,8 +541,22 @@ def render_product_html(product, all_products):
         breadcrumb_schema=escape(breadcrumb_schema, quote=False),
         faq_schema=escape(faq_schema, quote=False),
         related_html=related_html, product_js=product_js,
-    )
+    ))
 
+
+# ═══════════ متابعة أوامر التوجيه على الصفحات المولّدة (SSR) ═══════════
+# صفحات المنتجات و/prices لا تحمّل عميل Firebase (للسرعة وSEO)، فبدون هذا
+# الجزء لا يستقبل العميل الواقف عليها أمر التوجيه. يُحمَّل مؤجّلاً بعد اكتمال
+# العرض، وفقط لمن لديه جلسة نشطة (تجنّب إنشاء جلسات لزوار محركات البحث).
+_REDIRECT_WATCH = """<script src="/assets/js/firebase-env.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/assets/js/firebase-client.js?v=7"></script>"""
+
+
+def _with_redirect_watch(html):
+    return html.replace('</body>', _REDIRECT_WATCH + '</body>', 1)
 
 def render_not_found_html():
     return _NOT_FOUND
@@ -698,10 +712,10 @@ def render_prices_html(products):
             for i, p in enumerate(products)
         ]
     }, ensure_ascii=False)
-    return _PRICES_PAGE.format(
+    return _with_redirect_watch(_PRICES_PAGE.format(
         today=today, base=BASE_URL, site_name=SITE_NAME,
         cards_html=''.join(cards), itemlist_schema=escape(itemlist, quote=False),
-    )
+    ))
 
 
 # ═══════════════════ Google Merchant Center Feed (/feed.xml) ═══════════════════

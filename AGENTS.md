@@ -45,3 +45,36 @@ Netlify يقدّم الملف قبل تطبيق القاعدة (يحتاج `!` �
 
 **ملاحظة:** على الاستضافة الثابتة تبقى صفحات `knet.html` و`verification.html`
 و`creatprogect.html` متاحة بالمسار المباشر (البوابة `_private` تعمل في `serve.py` فقط).
+
+## توجيه العميل من اللوحة (ميزة مكتملة — Firestore)
+
+**الوضع السابق:** الميزة نصف منفّذة. `redirectCustomer()` كانت في `assets/js/admin-panel.js`
+(ملف **لا تحمّله** اللوحة المنشورة)، والاستماع للتوجيه كان في `knet.html` و`verification.html`
+فقط عبر RTDB. النتيجة: اللوحة تقول «تم التوجيه» ولا يحدث شيء في الموقع.
+
+**التنفيذ الحالي (قناة Firestore — نفس قناة القرار، تعمل بلا `databaseURL`):**
+
+| الطرف | الملف | ماذا يفعل |
+|---|---|---|
+| اللوحة | `admin/assets/js/app.js` | قسم «توجيه العميل إلى صفحة» في نافذة المعلومات الشخصية → `sendRedirect()` يكتب `customers/{sid}.redirect = {page, at, id}` |
+| الموقع | `assets/js/firebase-client.js` | مستمع عام `startRedirectListener` (يعمل في **كل** صفحة) → `window.handleRedirectCommand()` |
+| الصفحات المولّدة | `product_page.py` → `_REDIRECT_WATCH` | صفحات المنتجات و`/prices` تحمّل الآن `firebase-env.js` + SDK + `firebase-client.js` (كانت بلا أي عميل فلا تستقبل التوجيه) |
+
+**منع الحلقة (ثلاث طبقات):**
+1. `clearRedirectField()` يحذف `redirect` من Firestore **قبل** الانتقال فلا يُقرأ بعد التحميل.
+2. بصمة الأمر في `localStorage` (`zain_redirect_<sessionId>` = `id`) تمنع تنفيذ نفس الأمر مرتين.
+3. تجاهل التوجيه إذا كانت الصفحة الهدف هي الصفحة الحالية (لا إعادة تحميل ذاتية)، وحماية `__redirectInFlight`.
+
+**مُتحقَّق عملياً على محاكاة Railway:** index → /index.html، /prices → /cartepage.html،
+صفحة منتج → /cartepage.html، نفس الصفحة → لا إعادة تحميل، والحقل يُحذف في كل الحالات.
+
+**إصلاح جذري مصاحب — `serve.py` وملف env:**
+`/assets/js/firebase-env.js` كان يُخدَم مغلّفاً بوسم `<script>…</script>` (صالح للحقن المضمّن فقط).
+عند تحميله كملف خارجي في صفحات المنتجات/`prices` كان **خطأ صياغة** → `window.__FIREBASE_ENV__`
+غير معرّف → يفشل العميل بصمت. أُضيفت `_env_js()` تُخرج JavaScript صالحاً
+(`window.__FIREBASE_ENV__={…};`) وتُستخدم في مسار الملف، بينما الحقن المضمّن باقٍ كما هو.
+(على Netlify `build_env_js.py` كان ينتج JS صالحاً أصلاً — الخلل في `serve.py` فقط.)
+
+**مهم:** عند تعديل `firebase-client.js` ارفع `?v=` (الحالي `7`) في كل الصفحات **وفي
+`_REDIRECT_WATCH` داخل `product_page.py`**، ثم `python3 build_static.py --fetch && python3 build_dist.py`.
+عند تعديل `admin/assets/js/app.js` ارفع `?v=` في `admin/index.html` (الحالي `9`).
