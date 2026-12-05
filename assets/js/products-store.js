@@ -15,10 +15,12 @@
   var CACHE_MAX_AGE = 30 * 24 * 60 * 60 * 1000; // أقصى عمر للكاش: 30 يوماً
   var META_COLLECTION = 'meta';
   var META_DOC = 'products';
+  // وثائق محجوزة في مجموعة products (حالة النظام) — ليست منتجات ولا تُحذف
+  var RESERVED_IDS = { 'seed-state': true };
 
   function validOnly(list) {
     return (Array.isArray(list) ? list : []).filter(function (p) {
-      return p && p.name && p.img && p.price;
+      return p && p.name && p.img && p.price && !RESERVED_IDS[p._id];
     });
   }
 
@@ -167,6 +169,7 @@
         .map(function (p) { return p._id; }));
       if (keepIds.size) {
         existing.docs.forEach(function (doc) {
+          if (RESERVED_IDS[doc.id]) return;
           if (!keepIds.has(doc.id)) batch.delete(doc.ref);
         });
       }

@@ -30,10 +30,11 @@ import firebase_config
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SNAPSHOT_FILE = os.path.join(ROOT, 'products-snapshot.json')
-# مسار علامة "تمت التعبئة" ومسار إصدار الكاش — قابلان للتخصيص عبر env
-# (لمن تستخدم قواعد Firestore أسماء مجموعات مختلفة).
-DEFAULT_FLAG_DOC = 'meta/seed'
-DEFAULT_VERSION_DOC = 'meta/products'
+# علامة "تمت التعبئة" تُحفظ داخل مجموعة products نفسها (وثيقة محجوزة) حتى
+# تعمل بقواعد الأمان التي تسمح بالكتابة في products فقط — دون الحاجة لمجموعة meta.
+DEFAULT_FLAG_DOC = 'products/seed-state'
+DEFAULT_VERSION_DOC = 'meta/products'   # تحسين اختياري (فشله غير حرج)
+RESERVED_IDS = {'seed-state'}           # وثائق محجوزة لا تُعدّ منتجات
 
 _state = {'status': 'idle', 'detail': None, 'count': None, 'added': None, 'at': None}
 
@@ -149,7 +150,7 @@ def _seed_done(project, token):
 def _list_products(project, token):
     result = _http_json('GET', _doc_url(project, 'documents/products?pageSize=300'),
                         token=token)
-    return result.get('documents') or []
+    return [d for d in (result.get('documents') or []) if _doc_id(d) not in RESERVED_IDS]
 
 
 def _doc_id(document):

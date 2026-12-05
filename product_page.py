@@ -103,6 +103,9 @@ def _fs_value(v):
     return None
 
 
+RESERVED_IDS = {'seed-state'}   # وثائق حالة محجوزة في مجموعة products (ليست منتجات)
+
+
 def _parse_doc(doc):
     fields = doc.get('fields', {})
     item = {k: _fs_value(v) for k, v in fields.items()}
@@ -128,7 +131,11 @@ def _fetch_products():
            '/documents/products?pageSize=300' % PROJECT_ID)
     res = _firestore_get(url)
     docs = res.get('documents', [])
-    products = [_parse_doc(d) for d in docs]
+    products = []
+    for doc in docs:
+        item = _parse_doc(doc)
+        if item.get('_id') not in RESERVED_IDS:
+            products.append(item)
     products.sort(key=lambda p: p.get('order') or 0)
     if not products:
         products = _read_snapshot()
