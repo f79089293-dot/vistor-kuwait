@@ -16,6 +16,8 @@ serve.py يولّد صفحات المنتجات ديناميكياً عند ال
     python3 build_static.py --fetch    # محاولة جلب أحدث المنتجات من Firestore أولاً
 """
 import argparse
+import base64
+import binascii
 import hashlib
 import json
 import os
@@ -103,9 +105,59 @@ def bump_local_js_version(digest):
         print('تعذّر رفع إصدار products-local.js: %r' % exc)
 
 
+IMAGE_DIR = os.path.join(ROOT, 'assets', 'images', 'products')
+IMAGE_EXT = {
+    'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/jpg': 'jpg',
+    'image/png': 'png', 'image/gif': 'gif', 'image/avif': 'avif',
+    'image/svg+xml': 'svg',
+}
+
+
+def extract_data_images(products):
+    """فكّ الصور المضمّنة (data:) إلى ملفات حقيقية.
+
+    الصفحات الثابتة تشير إلى /product-img/<id> للصور المضمّنة، وهذا المسار
+    يقدّمه serve.py فقط. على الاستضافة الثابتة نكتب الصورة كملف ونستبدل
+    المسار، فتعمل الصور على Netlify وRailway بلا اختلاف.
+    """
+    extracted = 0
+    for product in products:
+        img = product.get('img') or ''
+        if not img.startswith('data:'):
+            continue
+        match = re.match(r'data:([^;,]+)?(;base64)?,(.*)$', img, re.S)
+        if not match:
+            continue
+        mime = (match.group(1) or 'image/png').lower()
+        payload = match.group(3)
+        try:
+            raw = (base64.b64decode(payload, validate=False) if match.group(2)
+                   else payload.encode('utf-8'))
+        except (binascii.Error, ValueError):
+            continue
+        if not raw:
+            continue
+        digest = hashlib.sha1(raw).hexdigest()
+        name = '%s.%s' % (digest, IMAGE_EXT.get(mime, 'bin'))
+        rel = '/assets/images/products/' + name
+        target = os.path.join(IMAGE_DIR, name)
+        if not os.path.exists(target):
+            os.makedirs(IMAGE_DIR, exist_ok=True)
+            with open(target, 'wb') as handle:
+                handle.write(raw)
+        product['img'] = rel
+        extracted += 1
+    if extracted:
+        print('صور مضمّنة فُكّت إلى ملفات: %d' % extracted)
+    return extracted
+
+
 def build(products, clean=True):
     if not products:
         return 1
+
+    # قبل توليد الصفحات: تحويل أي صورة data: إلى ملف (حتى لا تُستخدم /product-img)
+    extract_data_images(products)
 
     # تنظيف كامل: حذف كل صفحات المنتجات القديمة (بما فيها أسماء عربية سابقة)
     # لمنع تراكم ملفات يتيمة لا تُخدَم بشكل صحيح على الاستضافة الثابتة.
