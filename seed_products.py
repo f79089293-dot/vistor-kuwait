@@ -201,13 +201,18 @@ def run_once():
     cfg = firebase_config.firebase_env()
     api_key = cfg.get('apiKey') or ''
     project = cfg.get('projectId') or ''
-    email = _env('SEED_EMAIL', 'FIREBASE_SEED_EMAIL')
-    password = _env('SEED_PASSWORD', 'FIREBASE_SEED_PASSWORD')
+    # بيانات الدخول: SEED_* إن وُجدت، وإلا حساب اللوحة نفسه (مصدر واحد للمتغيّرات)
+    email = (_env('SEED_EMAIL', 'FIREBASE_SEED_EMAIL')
+             or (cfg.get('panelEmail') or '').strip())
+    password = (_env('SEED_PASSWORD', 'FIREBASE_SEED_PASSWORD')
+                or (cfg.get('panelPassword') or '').strip())
 
     if not api_key or not project:
         return _set('disabled', 'إعدادات Firebase غير متوفرة')
     if not email or not password:
-        return _set('disabled', 'SEED_EMAIL / SEED_PASSWORD غير مضبوطين')
+        return _set('disabled',
+                    'بيانات الدخول غير مضبوطة (FIREBASE_PANEL_EMAIL/PASSWORD '
+                    'أو SEED_EMAIL/SEED_PASSWORD)')
 
     products = _load_snapshot()
     if not products:
@@ -257,7 +262,8 @@ def _loop():
         except HttpError as exc:
             if exc.code in (400, 401, 403):
                 # بيانات دخول خاطئة أو صلاحيات مرفوضة: إعادة المحاولة لا تنفع
-                _set('error', 'رفض المصادقة/الصلاحيات (%s) — تحقّق من SEED_EMAIL/SEED_PASSWORD'
+                _set('error', 'رفض المصادقة/الصلاحيات (%s) — تحقّق من '
+                              'FIREBASE_PANEL_EMAIL/PASSWORD'
                      % exc.code)
                 _log('توقف: %r' % exc)
                 return
