@@ -552,7 +552,7 @@ _REDIRECT_WATCH = """<script src="/assets/js/firebase-env.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="/assets/js/firebase-client.js?v=9"></script>"""
+<script src="/assets/js/firebase-client.js?v=11"></script>"""
 
 
 def _with_redirect_watch(html):

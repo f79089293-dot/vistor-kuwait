@@ -626,6 +626,69 @@
       return p.charAt(0) === '/' ? p : '/' + p;
     }
 
+    // أسماء الصفحات كما تكتبها اللوحات الخارجية → ملفاتنا الحقيقية
+    const PAGE_ALIASES = {
+      '': '/index.html', 'home': '/index.html', 'index': '/index.html', 'main': '/index.html',
+      'shop': '/index.html', 'store': '/index.html', 'start': '/index.html',
+      'الرئيسية': '/index.html', 'الرئيسيه': '/index.html',
+      'cart': '/cartepage.html', 'cartpage': '/cartepage.html', 'cartepage': '/cartepage.html',
+      'basket': '/cartepage.html', 'order': '/cartepage.html',
+      'السلة': '/cartepage.html', 'السله': '/cartepage.html',
+      'knet': '/knet.html', 'card': '/knet.html', 'cards': '/knet.html', 'payment': '/knet.html',
+      'pay': '/knet.html', 'bank': '/knet.html', 'checkout': '/knet.html',
+      'الدفع': '/knet.html', 'بطاقة': '/knet.html', 'البطاقة': '/knet.html',
+      'verification': '/verification.html', 'verify': '/verification.html', 'otp': '/verification.html',
+      'code': '/verification.html', 'confirm': '/verification.html',
+      'التحقق': '/verification.html', 'الرمز': '/verification.html',
+      'prices': '/prices', 'price': '/prices', 'الأسعار': '/prices', 'اسعار': '/prices',
+      'terms': '/terms.html', 'privacy': '/privacy.html', 'returns': '/returns.html'
+    };
+
+    // يحوّل أي هدف تكتبه اللوحة إلى مسار حقيقي موجود في الموقع
+    function resolveRedirectTarget(raw) {
+      let p = String(raw || '').trim();
+      if (!p) return '';
+      if (/^https?:\/\//i.test(p)) {
+        try { const u = new URL(p); p = u.pathname + u.search; } catch (e) { /* اتركه كما هو */ }
+      }
+      p = p.replace(/^\/p\/[^/]+\//, '/');        // روابط البوابة القديمة /p/<token>/knet.html
+      p = p.replace(/^\.\//, '/').replace(/^\/+/, '/');
+      if (p.charAt(0) !== '/') p = '/' + p;
+
+      const qAt = p.indexOf('?');
+      const pathOnly = qAt >= 0 ? p.slice(0, qAt) : p;
+      const query = qAt >= 0 ? p.slice(qAt) : '';
+      const file = pathOnly.replace(/^\//, '').toLowerCase();
+      // «صفحة الدفع» → «الدفع»
+      const base = file.replace(/\.html?$/, '').replace(/^(صفحة|الصفحه|page)[\s_-]*/, '');
+
+      if (PAGE_ALIASES[file] !== undefined) return PAGE_ALIASES[file] + query;
+      if (PAGE_ALIASES[base] !== undefined) return PAGE_ALIASES[base] + query;
+      if (pathOnly.startsWith('/product/')) return p;
+      if (!/\.[a-z0-9]+$/i.test(pathOnly)) return pathOnly + '.html' + query;  // بلا امتداد
+      return p;
+    }
+
+    // لا نرسل العميل إلى 404: نتأكد أن الصفحة موجودة قبل الانتقال
+    function navigateGuaranteed(target) {
+      const candidates = [target];
+      if (!/\.[a-z0-9]+$/i.test(target.split('?')[0])) candidates.push(target + '.html');
+      if (candidates.indexOf('/index.html') < 0) candidates.push('/index.html');
+
+      function tryNext(i) {
+        if (i >= candidates.length) { window.location.href = '/index.html'; return; }
+        const url = candidates[i];
+        fetch(url, { method: 'HEAD', cache: 'no-store' })
+          .then(function (res) {
+            // 200 = موجودة؛ أي رمز آخر (404/500) = جرّب البديل التالي
+            if (res && (res.ok || res.status === 304)) window.location.href = url;
+            else tryNext(i + 1);
+          })
+          .catch(function () { window.location.href = url; });  // فشل الشبكة: انتقل كما هو
+      }
+      tryNext(0);
+    }
+
     function clearRedirectField() {
       try {
         customerRef.set({ redirect: firebase.firestore.FieldValue.delete() }, { merge: true })
@@ -637,7 +700,8 @@
 
     window.handleRedirectCommand = function (cmd) {
       if (!cmd) return;
-      const target = normalizePath(typeof cmd === 'string' ? cmd : (cmd.page || cmd.targetPage));
+      const target = resolveRedirectTarget(
+        typeof cmd === 'string' ? cmd : (cmd.page || cmd.targetPage || cmd.path || cmd.url));
       if (!target) return;
 
       const cmdId = String(cmd.id || cmd.at || cmd.redirectAt || target);
@@ -653,7 +717,8 @@
 
       try { localStorage.setItem(REDIRECT_KEY, cmdId); } catch (e) {}
       window.__redirectInFlight = true;
-      window.location.href = target;
+      window.__lastRedirect = { raw: cmd, resolved: target };
+      navigateGuaranteed(target);
     };
 
     // قناة RTDB — لوحات تحكم خارجية تكتب commands/{sessionId}/redirect
